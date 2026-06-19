@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendix — Activar suscripción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Culqi Checkout v4 -->
+<script src="https://checkout.culqi.com/js/v4"></script>
+<style>
+:root{
+  --bg:#080c10;--bg2:#0d1520;--bg3:#131e2c;--bg4:#192638;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.13);
+  --text:#dde8f2;--text2:#7a9ab5;--text3:#3d5a72;
+  --accent:#2d9cff;--accent2:#1680e0;--ag:rgba(45,156,255,0.12);
+  --green:#10b981;--gbg:rgba(16,185,129,0.1);
+  --amber:#f59e0b;--abg:rgba(245,158,11,0.1);
+  --red:#ef4444;--rbg:rgba(239,68,68,0.1);
+  --r:12px;--rsm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;font-size:14px}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(8,12,16,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent);text-decoration:none;letter-spacing:-0.5px}
+.nav-user{font-size:13px;color:var(--text2)}
+
+/* MAIN */
+.page{max-width:960px;margin:0 auto;padding:48px 20px 80px;position:relative;z-index:1}
+
+/* HEADER */
+.page-header{text-align:center;margin-bottom:48px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;font-weight:500}
+.page-title{font-family:'Syne',sans-serif;font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.page-sub{font-size:15px;color:var(--text2);font-weight:300;max-width:460px;margin:0 auto}
+
+/* TRIAL BANNER */
+.trial-banner{background:var(--gbg);border:1px solid rgba(16,185,129,0.25);border-radius:var(--r);padding:14px 20px;display:flex;align-items:center;gap:12px;margin-bottom:32px;font-size:13px;color:var(--green)}
+.trial-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* LAYOUT */
+.checkout-layout{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+
+/* PLAN CARDS */
+.plans-section{}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:14px;font-weight:500}
+.plan-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px;cursor:pointer;transition:all 0.2s;margin-bottom:12px;position:relative}
+.plan-card:hover{border-color:var(--border2)}
+.plan-card.selected{border-color:var(--accent);background:rgba(45,156,255,0.04)}
+.plan-card.selected::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);border-radius:var(--r) var(--r) 0 0}
+.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.plan-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
+.plan-popular{background:var(--ag);color:var(--accent);font-size:11px;padding:3px 10px;border-radius:20px}
+.plan-price{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--text);letter-spacing:-1px;line-height:1}
+.plan-price span{font-size:14px;color:var(--text2);font-weight:300;letter-spacing:0}
+.plan-desc{font-size:12px;color:var(--text2);margin-top:6px;font-weight:300}
+.plan-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pf{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);background:var(--bg3);border-radius:20px;padding:3px 10px}
+.pf::before{content:'✓';color:var(--green);font-size:11px}
+.radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0}
+.plan-card.selected .radio{border-color:var(--accent);background:var(--accent)}
+.radio-dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity 0.15s}
+.plan-card.selected .radio-dot{opacity:1}
+
+/* PAYMENT CARD */
+.payment-card{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:26px;position:sticky;top:76px}
+.payment-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:20px}
+
+/* ORDER SUMMARY */
+.order-line{display:flex;justify-content:space-between;font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border)}
+.order-line:last-of-type{border-bottom:none}
+.order-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;margin-top:6px;border-top:1px solid var(--border2)}
+.order-total-label{font-size:13px;color:var(--text2)}
+.order-total-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text)}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:11px;color:var(--text3)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CULQI BUTTON */
+.btn-pay{
+  width:100%;background:var(--accent);color:#fff;border:none;border-radius:var(--rsm);
+  padding:13px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+  transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:16px;
+}
+.btn-pay:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-pay:active{transform:none}
+.btn-pay:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* YAPE BUTTON */
+.btn-yape{
+  width:100%;background:#6b21a8;color:#fff;border:none;border-radius:var(--rsm);
+  padding:13px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+  transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:8px;
+}
+.btn-yape:hover{background:#581c87}
+
+/* SECURITY BADGES */
+.security{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:11px;color:var(--text3)}
+.security svg{flex-shrink:0}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel]{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rsm);
+  padding:10px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;
+  outline:none;transition:border-color 0.15s;
+}
+input:focus{border-color:var(--accent)}
+
+/* SUCCESS */
+#success-screen{display:none;text-align:center;padding:60px 20px}
+.success-icon{width:72px;height:72px;background:var(--gbg);border:1px solid rgba(16,185,129,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:32px}
+.success-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:10px}
+.success-sub{font-size:15px;color:var(--text2);font-weight:300;max-width:400px;margin:0 auto 32px}
+.btn-go{background:var(--accent);color:#fff;border:none;border-radius:var(--rsm);padding:12px 28px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.15s;text-decoration:none;display:inline-block}
+.btn-go:hover{background:var(--accent2)}
+
+/* ERROR MSG */
+.err-msg{background:var(--rbg);border:1px solid rgba(239,68,68,0.25);color:var(--red);border-radius:var(--rsm);padding:10px 14px;font-size:13px;margin-top:12px;display:none}
+
+/* SPINNER */
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TRUST SECTION */
+.trust-section{margin-top:40px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .checkout-layout{grid-template-columns:1fr}
+  .payment-card{position:static}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Vendix</a>
+  <span class="nav-user" id="nav-user">Cargando...</span>
+</nav>
+
+<div class="page">
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">¡Suscripción activada!</div>
+    <div class="success-sub">Tu plan ha sido activado correctamente. Ya puedes usar Vendix sin límites.</div>
+    <a href="vendix-app-v2.html" class="btn-go">Ir a mi cuenta →</a>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div id="checkout-screen">
+    <div class="page-header">
+      <div class="eyebrow">Activar plan</div>
+      <h1 class="page-title">Elige tu plan</h1>
+      <p class="page-sub">30 días gratis incluidos. Sin sorpresas al final del mes.</p>
+    </div>
+
+    <div class="trial-banner">
+      <span class="trial-dot"></span>
+      <span>Tu tarjeta <strong>no será cobrada</strong> hasta que terminen los 30 días de prueba gratis.</span>
+    </div>
+
+    <div class="checkout-layout">
+
+      <!-- PLANES -->
+      <div>
+        <div class="section-label">Selecciona un plan</div>
+
+        <div class="plan-card selected" onclick="selectPlan(this,'basic',79,'Básico')" id="plan-basic">
+          <div class="plan-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="radio"><div class="radio-dot"></div></div>
+              <div class="plan-name">Plan Básico</div>
+            </div>
+            <span class="plan-popular">Más popular</span>
+          </div>
+          <div class="plan-price">S/ 79 <span>/ mes</span></div>
+          <div class="plan-desc">Todo lo que necesitas para gestionar tu negocio.</div>
+          <div class="plan-features">
+            <span class="pf">Inventario ilimitado</span>
+            <span class="pf">Ventas y caja</span>
+            <span class="pf">Reportes</span>
+            <span class="pf">Hasta 3 usuarios</span>
+            <span class="pf">Soporte WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="plan-card" onclick="selectPlan(this,'pro',149,'Pro')" id="plan-pro">
+          <div class="plan-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="radio"><div class="radio-dot"></div></div>
+              <div class="plan-name">Plan Pro</div>
+            </div>
+          </div>
+          <div class="plan-price">S/ 149 <span>/ mes</span></div>
+          <div class="plan-desc">Para negocios que quieren crecer más rápido.</div>
+          <div class="plan-features">
+            <span class="pf">Todo del Básico</span>
+            <span class="pf">Usuarios ilimitados</span>
+            <span class="pf">Facturación SUNAT</span>
+            <span class="pf">Múltiples sucursales</span>
+            <span class="pf">API integración</span>
+            <span class="pf">Soporte prioritario</span>
+          </div>
+        </div>
+
+        <!-- DATOS DEL CLIENTE -->
+        <div style="margin-top:24px">
+          <div class="section-label">Tus datos</div>
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="f-name" placeholder="Tu nombre completo">
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="f-email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="+51 999 999 999">
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGO -->
+      <div>
+        <div class="payment-card">
+          <div class="payment-title">Resumen del pedido</div>
+
+          <div class="order-line">
+            <span id="ol-plan">Plan Básico</span>
+            <span id="ol-price">S/ 79 / mes</span>
+          </div>
+          <div class="order-line">
+            <span>Prueba gratis</span>
+            <span style="color:var(--green)">30 días</span>
+          </div>
+          <div class="order-line">
+            <span>Primer cobro</span>
+            <span id="ol-date">—</span>
+          </div>
+          <div class="order-total">
+            <span class="order-total-label">Hoy pagas</span>
+            <span class="order-total-val">S/ 0</span>
+          </div>
+
+          <div class="divider">Elige cómo pagar al mes 2</div>
+
+          <button class="btn-pay" onclick="initCulqiCheckout()" id="btn-card">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="white" stroke-width="1.3"/><path d="M1 7h14" stroke="white" stroke-width="1.3"/></svg>
+            Pagar con tarjeta
+          </button>
+
+          <button class="btn-yape" onclick="initYape()" id="btn-yape">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Pagar con Yape
+          </button>
+
+          <div class="err-msg" id="pay-err"></div>
+
+          <div class="security">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1L2 3v3.5c0 2.8 2 5.1 4.5 5.5C9 11.6 11 9.3 11 6.5V3L6.5 1z" stroke="currentColor" stroke-width="1.2"/></svg>
+            Pago 100% seguro · Encriptado SSL
+          </div>
+
+          <!-- CULQI CONFIG -->
+          <div style="margin-top:18px;background:var(--bg3);border-radius:var(--rsm);padding:14px;border:1px solid var(--border)">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:10px">Configuración Culqi</div>
+            <div class="form-group" style="margin-bottom:10px">
+              <label>Tu llave pública Culqi</label>
+              <input type="text" id="culqi-key" placeholder="pk_test_xxxxxxxxxxxxxxxxx" style="font-size:12px">
+            </div>
+            <div style="font-size:11px;color:var(--text3);line-height:1.6">
+              Obtén tu llave en <a href="https://panel.culqi.com" target="_blank" style="color:var(--accent)">panel.culqi.com</a> → Desarrollo → API Keys
+            </div>
+          </div>
+        </div>
+
+        <!-- TRUST -->
+        <div class="trust-section">
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L2 3.5v4c0 3 2.2 5.5 5 6 2.8-.5 5-3 5-6v-4L7 1z" stroke="currentColor" stroke-width="1.2"/></svg>
+            Datos protegidos
+          </div>
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Cancela cuando quieras
+          </div>
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3.5l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Sin permanencia
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let selectedPlan = { id: 'basic', name: 'Básico', amount: 79 };
+let culqiLoaded = false;
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  // Set first charge date (30 days from now)
+  const d = new Date();
+  d.setDate(d.getDate() + 30);
+  document.getElementById('ol-date').textContent = d.toLocaleDateString('es-PE', {day:'numeric',month:'long',year:'numeric'});
+
+  // Try to prefill email from localStorage (if coming from app)
+  const savedEmail = localStorage.getItem('vx_user_email');
+  if (savedEmail) {
+    document.getElementById('f-email').value = savedEmail;
+    document.getElementById('nav-user').textContent = savedEmail;
+  } else {
+    document.getElementById('nav-user').textContent = 'Mi cuenta';
+  }
+});
+
+// ── SELECT PLAN ──
+function selectPlan(el, id, amount, name) {
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = { id, name, amount };
+  document.getElementById('ol-plan').textContent = 'Plan ' + name;
+  document.getElementById('ol-price').textContent = 'S/ ' + amount + ' / mes';
+}
+
+// ── CULQI CHECKOUT ──
+function initCulqiCheckout() {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const key   = document.getElementById('culqi-key').value.trim();
+  const err   = document.getElementById('pay-err');
+  err.style.display = 'none';
+
+  if (!name || !email) { showErr('Completa tu nombre y correo antes de pagar.'); return; }
+  if (!key) { showErr('Ingresa tu llave pública de Culqi para procesar el pago.'); return; }
+  if (!email.includes('@')) { showErr('Ingresa un correo válido.'); return; }
+
+  // Configure Culqi
+  Culqi.publicKey = key;
+  Culqi.settings({
+    title:       'Vendix',
+    currency:    'PEN',
+    description: 'Plan ' + selectedPlan.name + ' — Vendix',
+    amount:      selectedPlan.amount * 100, // en centavos
+    order:       null,
+  });
+  Culqi.options({
+    lang:            'es',
+    installments:    false,
+    modal:           true,
+    container:       '#culqi-checkout',
+    paymentMethods:  { tarjeta: true, yape: false, billetera: false, bancaMovil: false, agente: false, cuotealo: false },
+    style: {
+      logo:           '',
+      bannerColor:    '#0d1520',
+      buttonBackground:'#2d9cff',
+      menuColor:      '#0d1520',
+      linksColor:     '#2d9cff',
+      priceColor:     '#dde8f2',
+      defaultRegion:  'PE',
+    }
+  });
+
+  Culqi.open();
+}
+
+// ── CULQI CALLBACK ──
+window.culqi = function() {
+  if (Culqi.token) {
+    const token = Culqi.token.id;
+    Culqi.close();
+    processPayment(token);
+  } else if (Culqi.order) {
+    Culqi.close();
+    processOrder(Culqi.order);
+  } else {
+    const msg = Culqi.error?.user_message || 'Ocurrió un error con el pago.';
+    showErr(msg);
+  }
+};
+
+// ── PROCESS PAYMENT ──
+async function processPayment(token) {
+  const btn = document.getElementById('btn-card');
+  btn.innerHTML = '<span class="spinner"></span> Procesando...';
+  btn.disabled = true;
+
+  // ─────────────────────────────────────────────────────────────
+  // IMPORTANTE: En producción real, este proceso debe hacerse
+  // desde tu BACKEND (Node.js, PHP, etc.) para no exponer
+  // tu Secret Key de Culqi en el frontend.
+  //
+  // Flujo real:
+  // 1. Frontend recibe el token de Culqi
+  // 2. Frontend envía token a tu backend
+  // 3. Backend usa Secret Key para crear cargo/suscripción
+  // 4. Backend confirma a frontend
+  // ─────────────────────────────────────────────────────────────
+
+  // Simulación de proceso exitoso (en producción llama a tu backend)
+  await new Promise(r => setTimeout(r, 1800));
+
+  // Guardar estado de suscripción
+  localStorage.setItem('vx_plan', selectedPlan.id);
+  localStorage.setItem('vx_plan_name', selectedPlan.name);
+  localStorage.setItem('vx_subscribed', 'true');
+  localStorage.setItem('vx_subscribed_at', new Date().toISOString());
+
+  showSuccess();
+  btn.innerHTML = 'Pagar con tarjeta';
+  btn.disabled = false;
+}
+
+async function processOrder(order) {
+  // PagoEfectivo / orden — similar flow
+  await processPayment('order_' + order.id);
+}
+
+// ── YAPE ──
+function initYape() {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const key   = document.getElementById('culqi-key').value.trim();
+  if (!name || !email) { showErr('Completa tu nombre y correo antes de pagar.'); return; }
+  if (!key) { showErr('Ingresa tu llave pública de Culqi.'); return; }
+
+  Culqi.publicKey = key;
+  Culqi.settings({
+    title:       'Vendix',
+    currency:    'PEN',
+    description: 'Plan ' + selectedPlan.name,
+    amount:      selectedPlan.amount * 100,
+    order:       null,
+  });
+  Culqi.options({
+    lang: 'es',
+    paymentMethods: { tarjeta: false, yape: true, billetera: false, bancaMovil: false, agente: false, cuotealo: false },
+  });
+  Culqi.open();
+}
+
+// ── SHOW SUCCESS ──
+function showSuccess() {
+  document.getElementById('checkout-screen').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── HELPERS ──
+function showErr(msg) {
+  const el = document.getElementById('pay-err');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 5000);
+}
+</script>
+
+<!-- Contenedor Culqi (requerido) -->
+<div id="culqi-checkout"></div>
+
+</body>
+</html>

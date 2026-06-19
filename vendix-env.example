@@ -1,0 +1,29 @@
+# ============================================================
+# VENDIX — Variables de entorno
+# Copia este archivo como .env y completa tus datos reales
+# NUNCA subas el .env real a GitHub
+# ============================================================
+
+# ── CULQI (obtén en panel.culqi.com → Desarrollo → API Keys) ──
+CULQI_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxx
+CULQI_PUBLIC_KEY=pk_test_xxxxxxxxxxxxxxxxx
+CULQI_RSA_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+CULQI_RSA_KEY=-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...
+
+# ── CULQI PLANES (créalos en panel.culqi.com → Recurrencia → Planes) ──
+# Plan Básico: S/79 mensual
+CULQI_PLAN_BASIC=pln_test_xxxxxxxxxxxxxxxxx
+# Plan Pro: S/149 mensual
+CULQI_PLAN_PRO=pln_test_xxxxxxxxxxxxxxxxx
+
+# ── SUPABASE ──
+SUPABASE_URL=https://xxxxxxxxxx.supabase.co
+SUPABASE_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# ── SERVIDOR ──
+PORT=3001
+NODE_ENV=development
+
+# ── ADMIN PANEL ──
+# Contraseña para entrar a admin.html — usa algo seguro, no el ejemplo
+ADMIN_PASSWORD=cambia-esto-por-algo-seguro

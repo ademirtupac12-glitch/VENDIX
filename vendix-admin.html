@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendix Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c10;--bg2:#0d1520;--bg3:#131e2c;--bg4:#192638;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.13);
+  --text:#dde8f2;--text2:#7a9ab5;--text3:#3d5a72;
+  --accent:#2d9cff;--accent2:#1680e0;--ag:rgba(45,156,255,0.12);
+  --green:#10b981;--gbg:rgba(16,185,129,0.1);
+  --amber:#f59e0b;--abg:rgba(245,158,11,0.1);
+  --red:#ef4444;--rbg:rgba(239,68,68,0.1);
+  --purple:#a855f7;--pbg:rgba(168,85,247,0.1);
+  --r:12px;--rsm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+
+/* ── LOGIN ── */
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+#login-screen::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(45,156,255,0.07) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.login-box{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:40px;width:100%;max-width:380px;position:relative}
+.login-logo{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.login-tag{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:28px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:6px}
+input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none}
+input:focus{border-color:var(--accent)}
+.btn-main{width:100%;background:var(--accent);color:#fff;border:none;border-radius:var(--rsm);padding:12px;font-size:14px;font-weight:500;cursor:pointer;margin-top:8px}
+.btn-main:hover{background:var(--accent2)}
+.err{background:var(--rbg);border:1px solid rgba(239,68,68,0.25);color:var(--red);border-radius:var(--rsm);padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+.hint{font-size:11px;color:var(--text3);margin-top:14px;text-align:center}
+
+/* ── DASHBOARD ── */
+#dash{display:none;min-height:100vh}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,12,16,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--accent)}
+.nav-logo span{color:var(--text3);font-weight:400;font-size:13px;margin-left:8px}
+.btn-out{background:var(--bg3);color:var(--text2);border:1px solid var(--border2);border-radius:var(--rsm);padding:7px 14px;font-size:12px;cursor:pointer}
+.btn-out:hover{color:var(--text)}
+
+.page{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.mc-label{font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:8px}
+.mc-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--text);line-height:1}
+.mc-val.green{color:var(--green)}
+.mc-val.amber{color:var(--amber)}
+.mc-val.purple{color:var(--purple)}
+
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sh-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.search-box{position:relative;max-width:260px}
+.search-box input{padding-left:30px}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px}
+
+.tc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{padding:11px 16px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);font-weight:400;background:var(--bg3);border-bottom:1px solid var(--border)}
+tbody td{padding:12px 16px;font-size:13px;color:var(--text2);border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg3);color:var(--text)}
+.empty td{text-align:center;color:var(--text3)!important;padding:40px!important}
+
+.badge{display:inline-flex;align-items:center;font-size:11px;padding:3px 10px;border-radius:20px}
+.b-trial{background:var(--abg);color:var(--amber)}
+.b-basic{background:var(--ag);color:var(--accent)}
+.b-pro{background:var(--pbg);color:var(--purple)}
+.b-suspended{background:var(--rbg);color:var(--red)}
+
+select.plan-select{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:5px 8px;color:var(--text);font-size:12px;cursor:pointer}
+
+.loading-state{text-align:center;padding:60px;color:var(--text3)}
+.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.config-banner{background:var(--abg);border:1px solid rgba(245,158,11,0.25);border-radius:var(--r);padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--amber);display:none}
+
+@media(max-width:900px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .page{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Vendix</div>
+    <div class="login-tag">Panel de administración</div>
+    <div class="err" id="login-err"></div>
+    <div class="fg">
+      <label>Contraseña de administrador</label>
+      <input type="password" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <div class="fg">
+      <label>URL del backend</label>
+      <input type="text" id="api-url" placeholder="https://vendix.onrender.com">
+    </div>
+    <button class="btn-main" onclick="doAdminLogin()" id="login-btn">Ingresar</button>
+    <div class="hint">Esta es la contraseña ADMIN_PASSWORD de tu .env</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash">
+  <nav>
+    <div class="nav-logo">Vendix <span>Admin</span></div>
+    <button class="btn-out" onclick="adminLogout()">Cerrar sesión</button>
+  </nav>
+
+  <div class="page">
+    <div class="config-banner" id="config-banner">
+      ⚠️ Supabase aún no está configurado en tu backend. Las métricas mostrarán 0 hasta que completes la configuración (ver GUIA-DEPLOY.md).
+    </div>
+
+    <div class="sh"><div class="sh-title">Resumen general</div></div>
+    <div class="metrics" id="metrics">
+      <div class="mc"><div class="mc-label">Total clientes</div><div class="mc-val" id="m-total">—</div></div>
+      <div class="mc"><div class="mc-label">Pagando</div><div class="mc-val green" id="m-paid">—</div></div>
+      <div class="mc"><div class="mc-label">En prueba</div><div class="mc-val amber" id="m-trial">—</div></div>
+      <div class="mc"><div class="mc-label">MRR estimado</div><div class="mc-val purple" id="m-mrr">—</div></div>
+      <div class="mc"><div class="mc-label">Ventas hoy (todos)</div><div class="mc-val" id="m-sales-today">—</div></div>
+    </div>
+
+    <div class="sh">
+      <div class="sh-title">Todos los clientes</div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Buscar negocio..." id="client-search" oninput="renderClients()">
+      </div>
+    </div>
+    <div class="tc">
+      <table>
+        <thead>
+          <tr>
+            <th>Negocio</th>
+            <th>Dueño</th>
+            <th>Plan</th>
+            <th>Productos</th>
+            <th>Ventas totales</th>
+            <th>Recaudado</th>
+            <th>Última actividad</th>
+            <th>Registrado</th>
+          </tr>
+        </thead>
+        <tbody id="clients-tb">
+          <tr><td colspan="8" class="loading-state"><div class="spinner"></div><br>Cargando clientes...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let API_URL = '';
+let ADMIN_KEY = '';
+let allClients = [];
+
+window.addEventListener('load', () => {
+  const savedUrl = localStorage.getItem('vx_admin_api');
+  const savedKey = localStorage.getItem('vx_admin_key');
+  if (savedUrl) document.getElementById('api-url').value = savedUrl;
+  if (savedUrl && savedKey) {
+    API_URL = savedUrl;
+    ADMIN_KEY = savedKey;
+    showDash();
+  }
+});
+
+async function doAdminLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  const url  = document.getElementById('api-url').value.trim().replace(/\/$/,'');
+  const err  = document.getElementById('login-err');
+  const btn  = document.getElementById('login-btn');
+  err.style.display = 'none';
+
+  if (!pass || !url) { showErr('Completa la contraseña y la URL del backend'); return; }
+
+  btn.textContent = 'Verificando...'; btn.disabled = true;
+  try {
+    const res = await fetch(url + '/api/admin/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ password: pass })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) { showErr(data.error || 'Contraseña incorrecta'); btn.textContent='Ingresar'; btn.disabled=false; return; }
+
+    API_URL = url;
+    ADMIN_KEY = data.key;
+    localStorage.setItem('vx_admin_api', url);
+    localStorage.setItem('vx_admin_key', data.key);
+    showDash();
+  } catch(e) {
+    showErr('No se pudo conectar al backend. Verifica la URL (¿está corriendo en Render?).');
+    btn.textContent = 'Ingresar'; btn.disabled = false;
+  }
+
+  function showErr(msg) { err.textContent = msg; err.style.display = 'block'; }
+}
+
+function adminLogout() {
+  localStorage.removeItem('vx_admin_key');
+  document.getElementById('dash').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+async function showDash() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dash').style.display = 'block';
+  await loadStats();
+  await loadClients();
+}
+
+async function adminFetch(path) {
+  const res = await fetch(API_URL + path, { headers: { 'x-admin-key': ADMIN_KEY } });
+  if (res.status === 401) { adminLogout(); throw new Error('Sesión expirada'); }
+  if (res.status === 503) { document.getElementById('config-banner').style.display = 'block'; return null; }
+  return res.json();
+}
+
+async function loadStats() {
+  try {
+    const data = await adminFetch('/api/admin/stats');
+    if (!data) { setZeroStats(); return; }
+    document.getElementById('m-total').textContent = data.totalClients;
+    document.getElementById('m-paid').textContent  = data.paidClients;
+    document.getElementById('m-trial').textContent = data.trialClients;
+    document.getElementById('m-mrr').textContent   = 'S/ ' + data.mrr;
+    document.getElementById('m-sales-today').textContent = data.salesTodayCount;
+  } catch(e) { setZeroStats(); }
+}
+function setZeroStats() {
+  ['m-total','m-paid','m-trial','m-sales-today'].forEach(id => document.getElementById(id).textContent = '0');
+  document.getElementById('m-mrr').textContent = 'S/ 0';
+}
+
+async function loadClients() {
+  try {
+    const data = await adminFetch('/api/admin/stores');
+    allClients = data || [];
+    renderClients();
+  } catch(e) {
+    document.getElementById('clients-tb').innerHTML = '<tr class="empty"><td colspan="8">No se pudo cargar la lista de clientes</td></tr>';
+  }
+}
+
+function planBadge(plan) {
+  const map = { trial:'En prueba', basic:'Básico', pro:'Pro', suspended:'Suspendido' };
+  const cls = { trial:'b-trial', basic:'b-basic', pro:'b-pro', suspended:'b-suspended' };
+  return `<span class="badge ${cls[plan]||'b-trial'}">${map[plan]||plan}</span>`;
+}
+
+function timeAgo(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  const diffH = Math.floor((Date.now() - d) / 36e5);
+  if (diffH < 1) return 'Hace minutos';
+  if (diffH < 24) return `Hace ${diffH}h`;
+  return `Hace ${Math.floor(diffH/24)}d`;
+}
+
+function renderClients() {
+  const q = (document.getElementById('client-search')?.value || '').toLowerCase();
+  const filtered = allClients.filter(c => (c.name||'').toLowerCase().includes(q) || (c.owner_name||'').toLowerCase().includes(q));
+  const tb = document.getElementById('clients-tb');
+
+  if (allClients.length === 0) {
+    tb.innerHTML = '<tr class="empty"><td colspan="8">Todavía no hay clientes registrados. Aparecerán aquí en cuanto alguien se registre en Vendix.</td></tr>';
+    return;
+  }
+  if (filtered.length === 0) {
+    tb.innerHTML = '<tr class="empty"><td colspan="8">No se encontraron resultados</td></tr>';
+    return;
+  }
+
+  tb.innerHTML = filtered.map(c => `
+    <tr>
+      <td style="color:var(--text)">${c.name}</td>
+      <td>${c.owner_name || '—'}</td>
+      <td>
+        <select class="plan-select" onchange="changePlan('${c.user_id}', this.value)">
+          <option value="trial" ${c.plan==='trial'?'selected':''}>En prueba</option>
+          <option value="basic" ${c.plan==='basic'?'selected':''}>Básico</option>
+          <option value="pro" ${c.plan==='pro'?'selected':''}>Pro</option>
+          <option value="suspended" ${c.plan==='suspended'?'selected':''}>Suspendido</option>
+        </select>
+      </td>
+      <td>${c.product_count}</td>
+      <td>${c.total_sales_count}</td>
+      <td style="color:var(--text)">S/ ${c.total_revenue}</td>
+      <td>${timeAgo(c.last_activity)}</td>
+      <td>${new Date(c.created_at).toLocaleDateString('es-PE')}</td>
+    </tr>
+  `).join('');
+}
+
+async function changePlan(userId, newPlan) {
+  try {
+    await fetch(API_URL + '/api/admin/stores/' + userId + '/plan', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'x-admin-key': ADMIN_KEY },
+      body: JSON.stringify({ plan: newPlan })
+    });
+    await loadStats();
+    await loadClients();
+  } catch(e) { alert('No se pudo cambiar el plan'); }
+}
+</script>
+</body>
+</html>
