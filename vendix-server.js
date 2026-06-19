@@ -13,6 +13,13 @@ const app     = express();
 
 app.use(cors());
 app.use(express.json());
+const path = require('path');
+app.use(express.static(path.join(__dirname)));
+
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/app', (req, res) => res.sendFile(path.join(__dirname, 'app.html')));
+app.get('/pagos', (req, res) => res.sendFile(path.join(__dirname, 'pagos.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 
 // ── CULQI CONFIG ──
 // Nunca expongas estas llaves en el frontend
